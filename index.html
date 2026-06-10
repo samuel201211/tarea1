@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega de Bases de Datos</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+        h1 {
+            color: #4fc3f7;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        .integrantes {
+            text-align: center;
+            color: #aae8ff;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+        .selector-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        label {
+            font-weight: bold;
+            color: #b0bec5;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            background-color: #263238;
+            color: #fff;
+            border: 2px solid #37474f;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            outline: none;
+        }
+        select:focus {
+            border-color: #4fc3f7;
+        }
+        .code-container {
+            position: relative;
+            margin-top: 15px;
+        }
+        button.copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #00e676;
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        button.copy-btn:hover {
+            background-color: #00b254;
+        }
+        pre {
+            background-color: #2d3748;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #4a5568;
+            display: none;
+            color: #f7fafc;
+            line-height: 1.5;
+        }
+        pre.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🗄️ Repositorio de Bases de Datos</h1>
+    <div class="integrantes">👥 **Compañeros:** [Nombre 1] & [Nombre 2]</div>
+
+    <div class="selector-box">
+        <label for="db-selector">Selecciona la Base de Datos y Tabla a consultar:</label>
+        <select id="db-selector" onchange="mostrarCodigo()">
+            <optgroup label="A. BASE DE DATOS: Biblioteca">
+                <option value="bib-est">Estructura Completa (DDL)</option>
+                <option value="bib-aut">Tabla: Autores (20 registros)</option>
+                <option value="bib-lib">Tabla: Libros (20 registros)</option>
+                <option value="bib-mie">Tabla: Miembros (20 registros)</option>
+                <option value="bib-pre">Tabla: Préstamos (20 registros)</option>
+            </optgroup>
+            <optgroup label="B. BASE DE DATOS: Tienda en Línea">
+                <option value="tie-est">Estructura Completa (DDL)</option>
+                <option value="tie-cli">Tabla: Clientes (20 registros)</option>
+                <option value="tie-pro">Tabla: Productos (20 registros)</option>
+                <option value="tie-ord">Tabla: Órdenes (20 registros)</option>
+                <option value="tie-det">Tabla: DetallesOrden (20 registros)</option>
+            </optgroup>
+            <optgroup label="C. BASE DE DATOS: Gestión Empleados">
+                <option value="emp-est">Estructura Completa (DDL)</option>
+                <option value="emp-dep">Tabla: Departamentos (20 registros)</option>
+                <option value="emp-emp">Tabla: Empleados (20 registros)</option>
+                <option value="emp-pro">Tabla: Proyectos (20 registros)</option>
+                <option value="emp-asi">Tabla: Asignaciones (20 registros)</option>
+            </optgroup>
+            <optgroup label="D. BASE DE DATOS: Gestión de Cursos">
+                <option value="cur-est">Estructura Completa (DDL)</option>
+                <option value="cur-pro">Tabla: Profesores (20 registros)</option>
+                <option value="cur-cur">Tabla: Cursos (20 registros)</option>
+                <option value="cur-estu">Tabla: Estudiantes (20 registros)</option>
+                <option value="cur-ins">Tabla: Inscripciones (20 registros)</option>
+            </optgroup>
+        </select>
+    </div>
+
+    <div class="code-container">
+        <button class="copy-btn" onclick="copiarCodigo()">Copiar SQL</button>
+
+        <pre id="bib-est" class="active">CREATE DATABASE Biblioteca;
+USE Biblioteca;
+
+CREATE TABLE Autores (
+    id_autor INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    nacionalidad VARCHAR(50),
+    fecha_nacimiento DATE
+);
+
+CREATE TABLE Libros (
+    id_libro INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    id_autor INT,
+    anio_publicacion INT,
+    isbn VARCHAR(20),
+    FOREIGN KEY (id_autor) REFERENCES Autores(id_autor)
+);
+
+CREATE TABLE Miembros (
+    id_miembro INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    fecha_membresia DATE
+);
+
+CREATE TABLE Prestamos (
+    id_prestamo INT AUTO_INCREMENT PRIMARY KEY,
+    id_libro INT,
+    id_miembro INT,
+    fecha_prestamo DATE,
+    fecha_devolucion DATE,
+    FOREIGN KEY (id_libro) REFERENCES Libros(id_libro),
+    FOREIGN KEY (id_miembro) REFERENCES Miembros(id_miembro)
+);</pre>
+
+        <pre id="bib-aut">USE Biblioteca;
+INSERT INTO Autores (nombre, nacionalidad, fecha_nacimiento) VALUES
+('Gabriel García Márquez', 'Colombiana', '1927-03-06'), ('Isabel Allende', 'Chilena', '1942-08-02'),
+('Jorge Luis Borges', 'Argentina', '1899-08-24'), ('Mario Vargas Llosa', 'Peruana', '1936-03-28'),
+('Julio Cortázar', 'Argentina', '1914-08-26'), ('Pablo Neruda', 'Chilena', '1904-07-12'),
+('Laura Restrepo', 'Colombiana', '1950-01-01'), ('Carlos Fuentes', 'Mexicana', '1928-11-11'),
+('Octavio Paz', 'Mexicana', '1914-03-31'), ('Juan Rulfo', 'Mexicana', '1917-05-16'),
+('Stephen King', 'Estadounidense', '1947-09-21'), ('J.K. Rowling', 'Británica', '1965-07-31'),
+('George R.R. Martin', 'Estadounidense', '1948-09-20'), ('Haruki Murakami', 'Japonesa', '1949-01-12'),
+('Ernest Hemingway', 'Estadounidense', '1899-07-21'), ('Virginia Woolf', 'Británica', '1882-01-25'),
+('Agatha Christie', 'Británica', '1890-09-15'), ('Isaac Asimov', 'Estadounidense', '1920-01-02'),
+('Arthur Conan Doyle', 'Británica', '1859-05-22'), ('Franz Kafka', 'Checa', '1883-07-03');</pre>
+
+        <pre id="bib-lib">USE Biblioteca;
+INSERT INTO Libros (titulo, id_autor, anio_publicacion, isbn) VALUES
+('Cien años de soledad', 1, 1967, '978-0307474728'), ('La casa de los espíritus', 2, 1982, '978-0307474773'),
+('Ficciones', 3, 1944, '978-2070362141'), ('La ciudad y los perros', 4, 1963, '978-8420419824'),
+('Rayuela', 5, 1963, '978-0307474735'), ('Veinte poemas de amor', 6, 1924, '978-0140186482'),
+('Delirio', 7, 2004, '978-1400095810'), ('La región más transparente', 8, 1958, '978-8437618210'),
+('El laberinto de la soledad', 9, 1950, '978-9681602758'), ('Pedro Páramo', 10, 1955, '978-1934840849'),
+('It', 11, 1986, '978-1501142970'), ('Harry Potter y la piedra filosofal', 12, 1997, '978-0747532699'),
+('Juego de Tronos', 13, 1996, '978-0553103540'), ('Tokyo Blues', 14, 1987, '978-8483835036'),
+('El viejo y el mar', 15, 1952, '978-0684801223'), ('Al faro', 16, 1927, '978-0156030472'),
+('Asesinato en el Orient Express', 17, 1934, '978-0007119271'), ('Fundación', 18, 1951, '978-0553293357'),
+('Estudio en escarlata', 19, 1887, '978-1503215160'), ('La metamorfosis', 20, 1915, '978-1503273184');</pre>
+
+        <pre id="bib-mie">USE Biblioteca;
+INSERT INTO Miembros (nombre, email, fecha_membresia) VALUES
+('Carlos Pérez', 'carlos@mail.com', '2025-01-10'), ('Ana Gómez', 'ana@mail.com', '2025-01-15'),
+('Luis Martínez', 'luis@mail.com', '2025-02-01'), ('María Rodríguez', 'maria@mail.com', '2025-02-12'),
+('Jorge López', 'jorge@mail.com', '2025-02-20'), ('Lucía Fernández', 'lucia@mail.com', '2025-03-01'),
+('Pedro Sánchez', 'pedro@mail.com', '2025-03-05'), ('Elena Ramírez', 'elena@mail.com', '2025-03-10'),
+('Miguel Torres', 'miguel@mail.com', '2025-03-15'), ('Sofia Castro', 'sofia@mail.com', '2025-03-22'),
+('David Ruiz', 'david@mail.com', '2025-04-01'), ('Laura Morales', 'laura@mail.com', '2025-04-05'),
+('Andrés Herrera', 'andres@mail.com', '2025-04-12'), ('Paula Jiménez', 'paula@mail.com', '2025-04-18'),
+('Alejandro Díaz', 'alejo@mail.com', '2025-04-25'), ('Claudia Vargas', 'claudia@mail.com', '2025-05-02'),
+('Fernando Silva', 'fernando@mail.com', '2025-05-09'), ('Isabel Mendoza', 'isabel@mail.com', '2025-05-14'),
+('Ricardo Ríos', 'ricardo@mail.com', '2025-05-20'), ('Gabriela Ortiz', 'gaby@mail.com', '2025-05-25');</pre>
+
+        <pre id="bib-pre">USE Biblioteca;
+INSERT INTO Prestamos (id_libro, id_miembro, fecha_prestamo, fecha_devolucion) VALUES
+(1, 1, '2026-01-05', '2026-01-20'), (2, 2, '2026-01-06', '2026-01-21'),
+(3, 3, '2026-01-10', '2026-01-25'), (4, 4, '2026-01-12', '2026-01-27'),
+(5, 5, '2026-02-01', '2026-02-15'), (6, 6, '2026-02-03', '2026-02-18'),
+(7, 7, '2026-02-10', '2026-02-25'), (8, 8, '2026-02-14', '2026-03-01'),
+(9, 9, '2026-03-01', '2026-03-15'), (10, 10, '2026-03-05', '2026-03-20'),
+(11, 11, '2026-03-10', '2026-03-25'), (12, 12, '2026-03-12', '2026-03-27'),
+(13, 13, '2026-04-01', '2026-04-15'), (14, 14, '2026-04-03', '2026-04-18'),
+(15, 15, '2026-04-10', '2026-04-25'), (16, 16, '2026-04-15', '2026-04-30'),
+(17, 17, '2026-05-01', '2026-05-15'), (18, 18, '2026-05-04', '2026-05-19'),
+(19, 19, '2026-05-10', '2026-05-25'), (20, 20, '2026-05-12', '2026-05-27');</pre>
+
+        <pre id="tie-est">CREATE DATABASE TiendaEnLinea;
+USE TiendaEnLinea;
+
+CREATE TABLE Clientes (
+    id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    ciudad VARCHAR(50),
+    telefono VARCHAR(20)
+);
+
+CREATE TABLE Productos (
+    id_producto INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    precio DECIMAL(10, 2) NOT NULL,
+    stock INT NOT NULL
+);
+
+CREATE TABLE Ordenes (
+    id_orden INT AUTO_INCREMENT PRIMARY KEY,
+    id_cliente INT,
+    fecha_orden DATE,
+    total DECIMAL(10, 2) DEFAULT 0,
+    FOREIGN KEY (id_cliente) REFERENCES Clientes(id_cliente)
+);
+
+CREATE TABLE DetallesOrden (
+    id_detalle INT AUTO_INCREMENT PRIMARY KEY,
+    id_orden INT,
+    id_producto INT,
+    cantidad INT NOT NULL,
+    precio_unitario DECIMAL(10, 2) NOT NULL,
+    FOREIGN KEY (id_orden) REFERENCES Ordenes(id_orden),
+    FOREIGN KEY (id_producto) REFERENCES Productos(id_producto)
+);</pre>
+
+        <pre id="tie-cli">USE TiendaEnLinea;
+INSERT INTO Clientes (nombre, ciudad, telefono) VALUES
+('Juan Pérez', 'Bogotá', '3101112222'), ('María Gómez', 'Medellín', '3112223333'),
+('Carlos Mendoza', 'Cali', '3123334444'), ('Ana Silva', 'Barranquilla', '3134445555'),
+('Luis Torres', 'Cartagena', '3145556666'), ('Laura Castro', 'Bucaramanga', '3156667777'),
+('Pedro Marín', 'Pereira', '3167778888'), ('Sofía Ruiz', 'Manizales', '3178889999'),
+('Diego López', 'Cúcuta', '3189990000'), ('Valentina Ortiz', 'Ibagué', '3190001111'),
+('Andrés Villa', 'Santa Marta', '3201112223'), ('Camila Ríos', 'Villavicencio', '3212223334'),
+('Santiago Ferro', 'Pasto', '3223334445'), ('Daniela Duques', 'Neiva', '3234445556'),
+('Mateo Hoyos', 'Armenia', '3245556667'), ('Valeria Espinosa', 'Popayán', '3256667778'),
+('Nicolas Rojas', 'Sincelejo', '3267778889'), ('Isabella Franco', 'Tunja', '3278889990'),
+('Samuel Guerra', 'Montería', '3289990001'), ('Gabriela Suárez', 'Valledupar', '3290001112');</pre>
+
+        <pre id="tie-pro">USE TiendaEnLinea;
+INSERT INTO Productos (nombre, precio, stock) VALUES
+('Laptop Asus', 1200.00, 15), ('Mouse Logi', 25.50, 100), ('Teclado Mecánico', 75.00, 50),
+('Monitor 24"', 180.00, 20), ('Audífonos Sony', 150.00, 40), ('Impresora HP', 130.00, 12),
+('Disco Duro 1TB', 60.00, 60), ('Memoria RAM 16GB', 85.00, 80), ('Tarjeta de Video', 450.00, 8),
+('Silla Gamer', 210.00, 15), ('Escritorio L', 190.00, 10), ('Cámara Web HD', 45.00, 35),
+('Micrófono USB', 90.00, 25), ('Cable HDMI 2m', 10.00, 200), ('Hub USB-C', 30.00, 45),
+('Cargador Universal', 25.00, 70), ('Mochila Laptop', 40.00, 30), ('Power Bank', 35.00, 55),
+('Tableta Gráfica', 110.00, 18), ('Altavoces PC', 50.00, 22);</pre>
+
+        <pre id="tie-ord">USE TiendaEnLinea;
+INSERT INTO Ordenes (id_cliente, fecha_orden, total) VALUES
+(1, '2026-05-01', 1225.50), (2, '2026-05-02', 75.00), (3, '2026-05-02', 330.00), (4, '2026-05-03', 150.00),
+(5, '2026-05-04', 190.00), (6, '2026-05-05', 145.00), (7, '2026-05-06', 450.00), (8, '2026-05-07', 210.00),
+(9, '2026-05-08', 100.00), (10, '2026-05-09', 110.00), (11, '2026-05-10', 1200.00), (12, '2026-05-11', 51.00),
+(13, '2026-05-12', 180.00), (14, '2026-05-13', 135.00), (15, '2026-05-14', 90.00), (16, '2026-05-15', 80.00),
+(17, '2026-05-16', 45.00), (18, '2026-05-17', 250.00), (19, '2026-05-18', 60.00), (20, '2026-05-19', 30.00);</pre>
+
+        <pre id="tie-det">USE TiendaEnLinea;
+INSERT INTO DetallesOrden (id_orden, id_producto, cantidad, precio_unitario) VALUES
+(1, 1, 1, 1200.00), (1, 2, 1, 25.50), (2, 3, 1, 75.00), (3, 4, 1, 180.00),
+(3, 5, 1, 150.00), (4, 5, 1, 150.00), (5, 7, 2, 60.00), (5, 14, 1, 10.00),
+(6, 12, 1, 45.00), (6, 8, 1, 85.00), (7, 9, 1, 450.00), (8, 10, 1, 210.00),
+(9, 2, 4, 25.00), (10, 19, 1, 110.00), (11, 1, 1, 1200.00), (12, 2, 2, 25.50),
+(13, 4, 1, 180.00), (14, 13, 1, 90.00), (14, 12, 1, 45.00), (15, 13, 1, 90.00);</pre>
+
+        <pre id="emp-est">CREATE DATABASE GestionEmpleados;
+USE GestionEmpleados;
+
+CREATE TABLE Departamentos (
+    id_departamento INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    presupuesto DECIMAL(12, 2)
+);
+
+CREATE TABLE Empleados (
+    id_empleado INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    id_departamento INT,
+    salario DECIMAL(10, 2),
+    fecha_ingreso DATE,
+    FOREIGN KEY (id_departamento) REFERENCES Departamentos(id_departamento)
+);
+
+CREATE TABLE Proyectos (
+    id_proyecto INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_proyecto VARCHAR(100) NOT NULL,
+    fecha_inicio DATE,
+    fecha_fin DATE
+);
+
+CREATE TABLE Asignaciones (
+    id_asignacion INT AUTO_INCREMENT PRIMARY KEY,
+    id_empleado INT,
+    id_proyecto INT,
+    horas_semanales INT,
+    FOREIGN KEY (id_empleado) REFERENCES Empleados(id_empleado),
+    FOREIGN KEY (id_proyecto) REFERENCES Proyectos(id_proyecto)
+);</pre>
+
+        <pre id="emp-dep">USE GestionEmpleados;
+INSERT INTO Departamentos (nombre, presupuesto) VALUES
+('Tecnología', 500000.00), ('Recursos Humanos', 120000.00), ('Finanzas', 300000.00),
+('Marketing', 200000.00), ('Ventas', 250000.00), ('Operaciones', 400000.00),
+('Legal', 150000.00), ('I+D', 350000.00), ('Soporte Técnico', 100000.00),
+('Logística', 180000.00), ('Calidad', 110000.00), ('Compras', 130000.00),
+('Diseño', 160000.00), ('Comunicaciones', 90000.00), ('Seguridad', 140000.00),
+('Mantenimiento', 80000.00), ('Auditoría', 170000.00), ('Estrategia', 220000.00),
+('Servicio al Cliente', 115000.00), ('Relaciones Públicas', 95000.00);</pre>
+
+        <pre id="emp-emp">USE GestionEmpleados;
+INSERT INTO Empleados (nombre, id_departamento, salario, fecha_ingreso) VALUES
+('Alberto Franco', 1, 3500.00, '2020-01-15'), ('Beatriz Pinzón', 3, 4000.00, '2019-03-20'),
+('Nicolas Mora', 3, 2800.00, '2020-05-10'), ('Armando Mendoza', 18, 7000.00, '2018-01-10'),
+('Marcela Valencia', 5, 5500.00, '2018-02-14'), ('Patricia Fernández', 2, 2000.00, '2021-06-01'),
+('Hugo Lombardi', 13, 4800.00, '2018-05-12'), ('Mario Calderón', 18, 5800.00, '2018-02-20'),
+('Sandra Patiño', 1, 2300.00, '2021-08-15'), ('Ines Ramírez', 2, 1900.00, '2015-11-01'),
+('Aura María Fuentes', 19, 1800.00, '2020-10-05'), ('Giovanny López', 10, 2200.00, '2022-02-28'),
+('Daniel Valencia', 17, 6200.00, '2019-07-04'), ('Catalina Ángel', 14, 5000.00, '2019-09-12'),
+('Freddie Stewart', 1, 3200.00, '2021-01-20'), ('Bertha de González', 4, 2100.00, '2020-03-15'),
+('Sofia López', 12, 2400.00, '2021-04-18'), ('Mariana Valdés', 1, 2600.00, '2020-07-22'),
+('Jenny García', 19, 1700.00, '2022-05-10'), ('Roberto Muñoz', 16, 1600.00, '2021-12-01');</pre>
+
+        <pre id="emp-pro">USE GestionEmpleados;
+INSERT INTO Proyectos (nombre_proyecto, fecha_inicio, fecha_fin) VALUES
+('Migración Cloud', '2026-01-10', '2026-06-30'), ('ERP Corporativo', '2026-02-01', '2026-12-31'),
+('Campaña Verano', '2026-04-01', '2026-08-31'), ('Auditoría Anual', '2026-05-01', '2026-07-15'),
+('Rediseño Web', '2026-03-15', '2026-09-15'), ('Nueva Línea Ropa', '2026-01-20', '2026-10-30'),
+('Optimización Bodegas', '2026-02-15', '2026-07-31'), ('App Móvil Clientes', '2026-04-10', '2026-11-20'),
+('Capacitación Habilidades', '2026-05-10', '2026-06-10'), ('ISO 9001 Certificación', '2026-03-01', '2026-12-20'),
+('Automatización Ventas', '2026-06-01', '2026-11-30'), ('Sistemas de Alarma', '2026-01-05', '2026-04-30'),
+('Estudio Mercado LATAM', '2026-02-10', '2026-06-15'), ('Presupuesto 2027', '2026-09-01', '2026-12-15'),
+('Renovación Equipos', '2026-03-01', '2026-05-31'), ('Portal Empleados', '2026-07-01', '2026-10-31'),
+('Plan de Reducción Costos', '2026-04-15', '2026-08-15'), ('Feria Empresarial', '2026-08-01', '2026-10-05'),
+('Estrategia SEO', '2026-02-20', '2026-06-20'), ('Mejora Clima Laboral', '2026-05-15', '2026-11-15');</pre>
+
+        <pre id="emp-asi">USE GestionEmpleados;
+INSERT INTO Asignaciones (id_empleado, id_proyecto, horas_semanales) VALUES
+(1, 1, 20), (1, 8, 20), (2, 2, 40), (3, 2, 30),
+(4, 14, 10), (5, 6, 25), (6, 9, 15), (7, 6, 40),
+(8, 13, 20), (9, 5, 35), (10, 20, 10), (11, 20, 15),
+(12, 7, 40), (13, 4, 30), (14, 18, 25), (15, 1, 40),
+(16, 3, 20), (17, 10, 30), (18, 8, 35), (19, 20, 20);</pre>
+
+        <pre id="cur-est">CREATE DATABASE GestionCursos;
+USE GestionCursos;
+
+CREATE TABLE Profesores (
+    id_profesor INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    especialidad VARCHAR(50),
+    email VARCHAR(100) UNIQUE
+);
+
+CREATE TABLE Cursos (
+    id_curso INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_curso VARCHAR(100) NOT NULL,
+    id_profesor INT,
+    creditos INT,
+    FOREIGN KEY (id_profesor) REFERENCES Profesores(id_profesor)
+);
+
+CREATE TABLE Estudiantes (
+    id_estudiante INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    fecha_nacimiento DATE,
+    carrera VARCHAR(50)
+);
+
+CREATE TABLE Inscripciones (
+    id_inscripcion INT AUTO_INCREMENT PRIMARY KEY,
+    id_estudiante INT,
+    id_curso INT,
+    semestre VARCHAR(10),
+    FOREIGN KEY (id_estudiante) REFERENCES Estudiantes(id_estudiante),
+    FOREIGN KEY (id_curso) REFERENCES Cursos(id_curso)
+);</pre>
+
+        <pre id="cur-pro">USE GestionCursos;
+INSERT INTO Profesores (nombre, especialidad, email) VALUES
+('Dr. René Descartes', 'Matemáticas', 'rene@univ.edu'), ('Dra. Marie Curie', 'Física', 'marie@univ.edu'),
+('Lic. Aristóteles', 'Filosofía', 'aris@univ.edu'), ('Ing. Alan Turing', 'Sistemas', 'alan@univ.edu'),
+('Dra. Rosalind Franklin', 'Biología', 'rosalind@univ.edu'), ('Dr. Adam Smith', 'Economía', 'adam@univ.edu'),
+('Lic. Heródoto', 'Historia', 'herodoto@univ.edu'), ('Ing. Ada Lovelace', 'Programación', 'ada@univ.edu'),
+('Dr. Sigmund Freud', 'Psicología', 'sigmund@univ.edu'), ('Dra. Jane Goodall', 'Antropología', 'jane@univ.edu'),
+('Dr. Albert Einstein', 'Física Avanzada', 'albert@univ.edu'), ('Dra. Hypatia', 'Geometría', 'hypatia@univ.edu'),
+('Lic. Noam Chomsky', 'Lingüística', 'noam@univ.edu'), ('Ing. Nikola Tesla', 'Electrónica', 'nikola@univ.edu'),
+('Dr. Charles Darwin', 'Evolución', 'charles@univ.edu'), ('Dra. Ada Yonath', 'Química', 'aday@univ.edu'),
+('Lic. Karl Marx', 'Sociología', 'karl@univ.edu'), ('Dr. Carl Sagan', 'Astronomía', 'carls@univ.edu'),
+('Ing. Tim Berners-Lee', 'Redes', 'tim@univ.edu'), ('Dra. Margaret Hamilton', 'Software', 'margaret@univ.edu');</pre>
+
+        <pre id="cur-cur">USE GestionCursos;
+INSERT INTO Cursos (nombre_curso, id_profesor, creditos) VALUES
+('Cálculo Diferencial', 1, 4), ('Física Mecánica', 2, 4), ('Introducción a la Filosofía', 3, 2),
+('Estructuras de Datos', 4, 3), ('Genética General', 5, 3), ('Microeconomía', 6, 3),
+('Historia Antigua', 7, 2), ('Fundamentos de Programación', 8, 4), ('Psicología Cognitiva', 9, 3),
+('Comportamiento Primate', 10, 3), ('Relatividad General', 11, 4), ('Álgebra Lineal', 12, 4),
+('Semiótica', 13, 2), ('Circuitos Eléctricos', 14, 4), ('Biología Evolutiva', 15, 3),
+('Química Orgánica', 16, 4), ('Teoría Social', 17, 3), ('Astrofísica', 18, 3),
+('Arquitectura de Redes', 19, 3), ('Ingeniería de Software', 20, 4);</pre>
+
+        <pre id="cur-estu">USE GestionCursos;
+INSERT INTO Estudiantes (nombre, fecha_nacimiento, carrera) VALUES
+('Esteban Quito', '2005-04-12', 'Sistemas'), ('Elba Lazo', '2004-08-22', 'Psicología'),
+('Aquiles Baeza', '2006-01-05', 'Derecho'), ('Susana Oria', '2005-11-14', 'Medicina'),
+('Armando Casas', '2004-03-30', 'Arquitectura'), ('Alan Brito', '2005-07-19', 'Sistemas'),
+('Luz Cuesta', '2006-02-25', 'Economía'), ('Paco Merlo', '2004-09-11', 'Biología'),
+('Elena Nito', '2005-05-05', 'Historia'), ('Aitor Tilla', '2003-12-01', 'Filosofía'),
+('Zoila Cerda', '2005-10-10', 'Administración'), ('Inés Tornillo', '2004-06-14', 'Sistemas'),
+('Debora Melo', '2006-03-18', 'Psicología'), ('Keko Jones', '2005-02-28', 'Medicina'),
+('Lola Mento', '2004-07-07', 'Diseño'), ('Marcia Ana', '2005-08-12', 'Economía'),
+('Juanito Alimaña', '2003-04-20', 'Derecho'), ('Pedro Navaja', '2004-11-02', 'Sociología'),
+('Rosario Tijeras', '2005-09-09', 'Historia'), ('Benito Camelas', '2006-01-15', 'Biología');</pre>
+
+        <pre id="cur-ins">USE GestionCursos;
+INSERT INTO Inscripciones (id_estudiante, id_curso, semestre) VALUES
+(1, 4, '2026-1'), (1, 8, '2026-1'), (2, 9, '2026-1'), (3, 3, '2026-1'),
+(4, 5, '2026-1'), (5, 12, '2026-1'), (6, 4, '2026-1'), (6, 8, '2026-1'),
+(7, 6, '2026-1'), (8, 5, '2026-1'), (8, 15, '2026-1'), (9, 7, '2026-1'),
+(10, 3, '2026-1'), (11, 6, '2026-1'), (12, 19, '2026-1'), (13, 9, '2026-1'),
+(14, 5, '2026-1'), (15, 3, '2026-1'), (16, 6, '2026-1'), (17, 3, '2026-1');</pre>
+    </div>
+</div>
+
+<script>
+    function mostrarCodigo() {
+        // Ocultar todos los bloques de código
+        const bloques = document.querySelectorAll('pre');
+        bloques.forEach(bloque => bloque.classList.remove('active'));
+
+        // Mostrar el bloque seleccionado
+        const idSeleccionado = document.getElementById('db-selector').value;
+        document.getElementById(idSeleccionado).classList.add('active');
+    }
+
+    function copiarCodigo() {
+        const idSeleccionado = document.getElementById('db-selector').value;
+        const textoCodigo = document.getElementById(idSeleccionado).innerText;
+
+        navigator.clipboard.writeText(textoCodigo).then(() => {
+            const btn = document.querySelector('.copy-btn');
+            btn.innerText = '¡Copiado!';
+            btn.style.backgroundColor = '#00b0ff';
+            setTimeout(() => {
+                btn.innerText = 'Copiar SQL';
+                btn.style.backgroundColor = '#00e676';
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
